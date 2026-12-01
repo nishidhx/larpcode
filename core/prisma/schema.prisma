@@ -19,10 +19,11 @@ enum ROLE {
 }
 
 model User {
-  ID        String @id @default(uuid())
-  role      ROLE   @default(USER)
-  username  String @unique
-  email     String @unique
+  ID        String   @id @default(uuid())
+  role      ROLE     @default(USER)
+  username  String   @unique
+  email     String   @unique
+  password  String
   firstName String
   lastName  String
   createdAt DateTime @default(now())
