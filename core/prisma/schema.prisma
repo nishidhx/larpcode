@@ -28,4 +28,13 @@ model User {
   lastName  String
   createdAt DateTime @default(now())
   updatedAt DateTime @default(now())
+  session   Session?
+}
+
+model Session {
+  ID       String @id @default(uuid())
+  activity String @default("check_in")
+  userId   String @unique
+  user     User   @relation(fields: [userId], references: [ID])
+  createdAt DateTime @default(now())
 }
