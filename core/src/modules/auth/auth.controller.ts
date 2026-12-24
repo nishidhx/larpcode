@@ -80,9 +80,9 @@ export class AuthController {
         const query_param = request.query.auth ?? "credential_login";
         switch (query_param) {
             case "credential_login": 
-                return this.userCredentialLogin(request, response);
+                return AuthController.userCredentialLogin(request, response);
             case "Oauth_login":
-                return this.userOAuthLogin(request, response);
+                return AuthController.userOAuthLogin(request, response);
             default: 
                 return response.json({ message: LARP_SS_MSG.INVALID_AUTH_PROVIDER })
         }
@@ -91,7 +91,7 @@ export class AuthController {
     public static async userCredentialLogin(request: Request, response: Response) {
         const { username, email, password } = request.body ?? {};
 
-        if ((!username || !email) || password) {
+        if ((!username || !email) || !password) {
             return response.json({ message: LARP_SS_MSG.MANDTORY_FIELD });
         }
 
@@ -117,5 +117,9 @@ export class AuthController {
 
     public static async userOAuthLogin(request: Request, response: Response){
 
- }
+     }
+
+    public static async getUserById(request: Request, response: Response) {
+        // const token = 
+    }
 }
